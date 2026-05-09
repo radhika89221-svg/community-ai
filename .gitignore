@@ -1,0 +1,15 @@
+.env
+.env.example
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+build/

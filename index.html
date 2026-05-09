@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommunityAI | Find Government Schemes & Jobs with AI</title>
+    <meta name="description" content="An AI-powered platform to help citizens discover government schemes and job opportunities.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#9333ea',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/20 dark:border-white/10 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-primary p-2 rounded-lg">
+                    <i data-lucide="cpu" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight">Community<span class="text-primary">AI</span></span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#features" class="hover:text-primary transition-colors">Features</a>
+                <a href="#how-it-works" class="hover:text-primary transition-colors">How it Works</a>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="sun" id="sun-icon" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="moon" id="moon-icon" class="w-5 h-5 block dark:hidden"></i>
+                </button>
+                <a href="login.html" class="bg-primary hover:bg-indigo-700 text-white px-6 py-2.5 rounded-full font-medium transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-indigo-500/25">
+                    Login
+                </a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Open navigation">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto pt-4 pb-2">
+            <div class="flex flex-col gap-2">
+                <a href="#features" class="mobile-nav-link px-4 py-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Features</a>
+                <a href="#how-it-works" class="mobile-nav-link px-4 py-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">How it Works</a>
+                <button id="theme-toggle-mobile" class="px-4 py-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left">
+                    Toggle Theme
+                </button>
+                <a href="login.html" class="px-4 py-3 rounded-2xl bg-primary text-white font-bold text-center">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 px-6 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-30 pointer-events-none">
+            <div class="absolute top-20 left-1/4 w-96 h-96 bg-primary rounded-full blur-[128px]"></div>
+            <div class="absolute bottom-20 right-1/4 w-96 h-96 bg-secondary rounded-full blur-[128px]"></div>
+        </div>
+        
+        <div class="max-w-5xl mx-auto text-center fade-in">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 mb-8">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                </span>
+                <span class="text-sm font-semibold uppercase tracking-wider">AI-Powered Community Assistance</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-8 leading-tight">
+                Find Government <span class="gradient-text">Schemes</span> and <span class="gradient-text">Jobs</span> with AI
+            </h1>
+            <p class="text-xl text-slate-600 dark:text-slate-400 mb-12 max-w-3xl mx-auto leading-relaxed">
+                Empowering citizens with a multi-agent AI engine that checks eligibility, recommends local jobs, and automates document readiness in seconds.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="login.html" class="w-full sm:w-auto bg-primary text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-500/20">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                    Find Schemes
+                </a>
+                <a href="login.html" class="w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    Find Jobs
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 px-6 bg-slate-100/50 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Powerful Features</h2>
+                <p class="text-slate-600 dark:text-slate-400">Everything you need to navigate your future.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="glass-card p-8 rounded-3xl">
+                    <div class="w-12 h-12 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="check-square" class="text-indigo-600 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">AI Eligibility Checker</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Instantly verify your eligibility for hundreds of government schemes using our smart agent.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="glass-card p-8 rounded-3xl">
+                    <div class="w-12 h-12 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="zap" class="text-purple-600 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Job Recommendation</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Tailored job matches based on your skills, education, and location data.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="glass-card p-8 rounded-3xl">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="bell" class="text-blue-600 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Smart Notifications</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Stay updated with WhatsApp reminders and dashboard alerts for new opportunities.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="glass-card p-8 rounded-3xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="workflow" class="text-emerald-600 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Multi-Agent Workflow</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Specialized AI agents working together to handle documentation and applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-12 items-center">
+                <div>
+                    <p class="text-sm font-bold uppercase tracking-[0.24em] text-primary mb-4">How it Works</p>
+                    <h2 class="text-3xl md:text-5xl font-extrabold leading-tight mb-6">
+                        From profile to action plan in minutes.
+                    </h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
+                        CommunityAI turns basic citizen details into personalized scheme matches, job suggestions, eligibility notes, required documents, and reminder actions.
+                    </p>
+                    <a href="login.html?mode=register" class="inline-flex items-center gap-2 bg-slate-900 dark:bg-white dark:text-slate-900 text-white px-6 py-3 rounded-2xl font-bold hover:opacity-90 transition-opacity">
+                        Start Free
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div class="glass-card bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl">
+                        <div class="w-11 h-11 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center mb-5">
+                            <i data-lucide="user-round-cog" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Step 01</span>
+                        <h3 class="text-xl font-bold mt-2 mb-3">Create Your Profile</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Add age, state, education, occupation, income, and skills for personalized matching.</p>
+                    </div>
+
+                    <div class="glass-card bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl">
+                        <div class="w-11 h-11 rounded-2xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center mb-5">
+                            <i data-lucide="bot" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Step 02</span>
+                        <h3 class="text-xl font-bold mt-2 mb-3">Ask the AI Agent</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Chat naturally about schemes, jobs, documents, eligibility, or application next steps.</p>
+                    </div>
+
+                    <div class="glass-card bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-5">
+                            <i data-lucide="badge-check" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Step 03</span>
+                        <h3 class="text-xl font-bold mt-2 mb-3">Review Matches</h3>
+                        <p class="text-slate-600 dark:text-slate-400">See eligible schemes, job match scores, benefits, required documents, and apply actions.</p>
+                    </div>
+
+                    <div class="glass-card bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl">
+                        <div class="w-11 h-11 rounded-2xl bg-purple-500/10 text-purple-600 flex items-center justify-center mb-5">
+                            <i data-lucide="bell-ring" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Step 04</span>
+                        <h3 class="text-xl font-bold mt-2 mb-3">Set Reminders</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Use dashboard or WhatsApp reminder simulations to stay on track for documents and deadlines.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <div class="bg-primary p-1.5 rounded-lg">
+                    <i data-lucide="cpu" class="text-white w-5 h-5"></i>
+                </div>
+                <span class="text-lg font-bold">CommunityAI</span>
+            </div>
+            <p class="text-slate-500 text-sm">&copy; 2026 CommunityAI. Built for a better future.</p>
+            <div class="flex gap-6">
+                <a href="#" class="text-slate-400 hover:text-primary"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="#" class="text-slate-400 hover:text-primary"><i data-lucide="github" class="w-5 h-5"></i></a>
+                <a href="#" class="text-slate-400 hover:text-primary"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileThemeToggle = document.getElementById('theme-toggle-mobile');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileThemeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+    </script>
+</body>
+</html>

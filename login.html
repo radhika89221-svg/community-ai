@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CommunityAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { primary: '#4f46e5' } } }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex items-center justify-center p-6">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-30">
+        <div class="absolute top-16 left-20 w-80 h-80 bg-indigo-500 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-16 right-20 w-80 h-80 bg-emerald-500 rounded-full blur-[120px]"></div>
+    </div>
+
+    <main class="relative w-full max-w-md glass border border-white/20 rounded-3xl p-8 shadow-2xl">
+        <a href="index.html" class="inline-flex items-center gap-3 mb-8">
+            <span class="bg-primary p-2 rounded-xl"><i data-lucide="cpu" class="w-6 h-6 text-white"></i></span>
+            <span class="text-2xl font-bold">Community<span class="text-primary">AI</span></span>
+        </a>
+
+        <div class="mb-8">
+            <p class="text-sm font-bold uppercase tracking-[0.22em] text-primary mb-3">Citizen Access</p>
+            <h1 id="form-title" class="text-3xl font-extrabold mb-2">Welcome back</h1>
+            <p class="text-slate-600 dark:text-slate-400">Sign in or create your citizen account to open the AI assistant dashboard.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 mb-6 bg-slate-100/80 dark:bg-slate-900/80 rounded-2xl">
+            <button id="login-tab" type="button" class="auth-tab rounded-xl py-2.5 text-sm font-bold transition-all">Login</button>
+            <button id="register-tab" type="button" class="auth-tab rounded-xl py-2.5 text-sm font-bold transition-all">Create Account</button>
+        </div>
+
+        <form id="auth-form" class="space-y-4">
+            <div id="name-field" class="hidden">
+                <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Full Name</label>
+                <input name="fullName" type="text" placeholder="Enter your full name" class="w-full bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary">
+            </div>
+            <div>
+                <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Email</label>
+                <input name="email" type="email" placeholder="you@example.com" class="w-full bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary" required>
+            </div>
+            <div>
+                <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Password</label>
+                <input name="password" type="password" placeholder="Minimum 6 characters" class="w-full bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary" required minlength="6">
+            </div>
+            <button id="submit-btn" type="submit" class="w-full bg-primary text-white rounded-2xl py-3 font-bold shadow-lg shadow-indigo-500/20 hover:bg-indigo-700 transition-all">
+                Login
+            </button>
+        </form>
+
+        <button id="mode-btn" type="button" class="w-full mt-5 text-sm font-semibold text-primary hover:underline">
+            Create a new account
+        </button>
+        <p id="auth-message" class="mt-4 text-sm text-slate-500 min-h-5"></p>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        let mode = new URLSearchParams(location.search).get('mode') === 'register' ? 'register' : 'login';
+        const form = document.getElementById('auth-form');
+        const formTitle = document.getElementById('form-title');
+        const nameField = document.getElementById('name-field');
+        const submitBtn = document.getElementById('submit-btn');
+        const modeBtn = document.getElementById('mode-btn');
+        const message = document.getElementById('auth-message');
+        const loginTab = document.getElementById('login-tab');
+        const registerTab = document.getElementById('register-tab');
+
+        function setMessage(text, type = 'info') {
+            message.textContent = text;
+            message.className = `mt-4 text-sm min-h-5 ${type === 'error' ? 'text-red-500' : 'text-slate-500'}`;
+        }
+
+        function renderMode() {
+            const isRegister = mode === 'register';
+            formTitle.textContent = isRegister ? 'Create account' : 'Welcome back';
+            nameField.classList.toggle('hidden', !isRegister);
+            form.fullName.required = isRegister;
+            submitBtn.textContent = isRegister ? 'Create Account' : 'Login';
+            modeBtn.textContent = isRegister ? 'Already have an account? Login' : 'Create a new account';
+            loginTab.className = `auth-tab rounded-xl py-2.5 text-sm font-bold transition-all ${!isRegister ? 'bg-white dark:bg-slate-800 shadow text-primary' : 'text-slate-500'}`;
+            registerTab.className = `auth-tab rounded-xl py-2.5 text-sm font-bold transition-all ${isRegister ? 'bg-white dark:bg-slate-800 shadow text-primary' : 'text-slate-500'}`;
+            setMessage('');
+        }
+
+        function switchMode(nextMode) {
+            mode = nextMode;
+            renderMode();
+        }
+
+        modeBtn.addEventListener('click', () => switchMode(mode === 'login' ? 'register' : 'login'));
+        loginTab.addEventListener('click', () => switchMode('login'));
+        registerTab.addEventListener('click', () => switchMode('register'));
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!form.reportValidity()) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = mode === 'register' ? 'Creating...' : 'Logging in...';
+            const payload = Object.fromEntries(new FormData(form).entries());
+
+            try {
+                const response = await fetch(`/api/auth/${mode}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    if (mode === 'login' && response.status === 401) {
+                        switchMode('register');
+                        setMessage('No account found for this email. Add your name and create one.', 'error');
+                    } else if (mode === 'register' && response.status === 409) {
+                        switchMode('login');
+                        setMessage('This email is already registered. Enter the same password to login.', 'error');
+                    } else {
+                        setMessage(data.error || 'Something went wrong.', 'error');
+                    }
+                    return;
+                }
+
+                localStorage.setItem('communityai_token', data.token);
+                localStorage.setItem('communityai_user', JSON.stringify(data.user));
+                window.location.assign('dashboard.html');
+            } catch (error) {
+                setMessage('Could not connect to the local server.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = mode === 'register' ? 'Create Account' : 'Login';
+            }
+        });
+
+        renderMode();
+    </script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CommunityAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 h-screen overflow-hidden flex transition-colors duration-300">
+    
+    <!-- Sidebar -->
+    <aside class="w-20 md:w-64 glass border-r border-slate-200 dark:border-slate-800 flex flex-col items-center md:items-start py-8 px-4 z-40">
+        <a href="index.html" class="flex items-center gap-3 mb-12 px-2">
+            <div class="bg-primary p-2 rounded-xl">
+                <i data-lucide="cpu" class="text-white w-6 h-6"></i>
+            </div>
+            <span class="text-xl font-bold hidden md:block tracking-tight">Community<span class="text-primary">AI</span></span>
+        </a>
+        
+        <nav class="flex-1 w-full space-y-2">
+            <button data-view="chat" class="view-btn active w-full flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                <i data-lucide="message-square" class="w-6 h-6"></i>
+                <span class="font-medium hidden md:block">AI Assistant</span>
+            </button>
+            <button data-view="schemes" class="view-btn w-full flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                <i data-lucide="scroll-text" class="w-6 h-6"></i>
+                <span class="font-medium hidden md:block">Schemes</span>
+            </button>
+            <button data-view="jobs" class="view-btn w-full flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                <i data-lucide="briefcase" class="w-6 h-6"></i>
+                <span class="font-medium hidden md:block">Jobs</span>
+            </button>
+            <button data-view="workflow" class="view-btn w-full flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                <i data-lucide="network" class="w-6 h-6"></i>
+                <span class="font-medium hidden md:block">Workflow</span>
+            </button>
+        </nav>
+
+        <div class="w-full pt-8 border-t border-slate-200 dark:border-slate-800 space-y-4">
+            <button id="theme-toggle-dash" class="w-full flex items-center gap-4 px-4 py-3 rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                <i data-lucide="moon" class="w-6 h-6 dark:hidden"></i>
+                <i data-lucide="sun" class="w-6 h-6 hidden dark:block"></i>
+                <span class="font-medium hidden md:block">Appearance</span>
+            </button>
+            <button id="sidebar-profile-btn" class="w-full flex items-center gap-3 px-2 py-2 rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-800 transition-all text-left">
+                <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 border-2 border-primary flex items-center justify-center overflow-hidden">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User">
+                </div>
+                <div class="hidden md:block">
+                    <p class="text-sm font-bold">John Doe</p>
+                    <p class="text-xs text-slate-500">Citizen Profile</p>
+                </div>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col relative overflow-hidden">
+        
+        <!-- Header -->
+        <header class="h-20 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm z-30">
+            <h2 id="view-title" class="text-2xl font-bold">AI Assistant</h2>
+            <div class="flex items-center gap-4">
+                <div class="relative hidden sm:block">
+                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+                    <input id="global-search" type="text" placeholder="Search anything..." class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-primary w-64 outline-none">
+                </div>
+                <button class="relative p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800">
+                    <i data-lucide="bell" class="w-6 h-6"></i>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+                <button id="header-profile-btn" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-primary/10 text-primary text-sm font-bold hover:bg-primary/20 transition-all">
+                    <i data-lucide="user-pen" class="w-4 h-4"></i>
+                    Edit Profile
+                </button>
+                <button id="logout-btn" class="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm font-bold">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- View Container -->
+        <div id="view-container" class="flex-1 overflow-y-auto p-8 relative">
+            
+            <!-- Chat View (Default) -->
+            <div id="view-chat" class="view-content h-full flex flex-col">
+                <div id="chat-messages" class="flex-1 space-y-6 flex flex-col mb-8 overflow-y-auto pr-4">
+                    <!-- AI Welcome -->
+                    <div class="chat-bubble ai animate-in slide-in-from-left duration-500">
+                        <p class="mb-2">Hello! I'm your Community AI Agent. I can help you find government schemes and local jobs based on your profile.</p>
+                        <p>How can I assist you today?</p>
+                    </div>
+                    <div class="chat-bubble ai">
+                        <p>Tip: Fill out your profile in the sidebar to get personalized recommendations!</p>
+                    </div>
+                </div>
+                
+                <!-- Chat Input area -->
+                <div class="sticky bottom-0 bg-white dark:bg-slate-950 pt-4 pb-2">
+                    <div class="flex items-center gap-3 p-2 glass rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl">
+                        <button id="voice-btn" class="p-3 text-slate-400 hover:text-primary transition-colors" title="Voice input" aria-label="Start voice input">
+                            <i data-lucide="mic" class="w-6 h-6"></i>
+                        </button>
+                        <input id="chat-input" type="text" placeholder="Ask about schemes or jobs..." class="flex-1 bg-transparent border-none outline-none text-lg py-2">
+                        <button id="send-btn" class="bg-primary p-3 rounded-2xl text-white hover:bg-indigo-700 transition-all">
+                            <i data-lucide="send" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schemes View (Hidden by default) -->
+            <div id="view-schemes" class="view-content hidden">
+                <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 mb-8">
+                    <h3 class="text-xl font-bold">Available Schemes</h3>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <select id="scheme-category-filter" class="bg-white dark:bg-slate-800 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 outline-none">
+                            <option value="">All Categories</option>
+                            <option value="Housing">Housing</option>
+                            <option value="Education">Education</option>
+                            <option value="Business">Business</option>
+                        </select>
+                        <input id="scheme-state-filter" type="text" placeholder="Filter by state" class="bg-white dark:bg-slate-800 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 outline-none">
+                    </div>
+                </div>
+                <div id="schemes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Cards injected by JS -->
+                </div>
+            </div>
+
+            <!-- Jobs View (Hidden by default) -->
+            <div id="view-jobs" class="view-content hidden">
+                <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4 mb-8">
+                    <h3 class="text-xl font-bold">Local Job Opportunities</h3>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="job-location-filter" type="text" placeholder="Filter by location" class="bg-white dark:bg-slate-800 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 outline-none">
+                        <select id="job-min-match-filter" class="bg-white dark:bg-slate-800 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 outline-none">
+                            <option value="0">Any Match</option>
+                            <option value="70">70%+</option>
+                            <option value="85">85%+</option>
+                            <option value="90">90%+</option>
+                        </select>
+                    </div>
+                    <button id="clear-filters" class="flex items-center gap-2 text-primary font-medium hover:underline">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                        Clear Filters
+                    </button>
+                </div>
+                <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Cards injected by JS -->
+                </div>
+            </div>
+
+            <!-- Workflow View (Hidden by default) -->
+            <div id="view-workflow" class="view-content hidden h-full flex flex-col items-center justify-center">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold mb-4">Multi-Agent AI Workflow</h3>
+                    <p class="text-slate-500 max-w-xl mx-auto">See how our specialized AI agents collaborate to process your requests and verify eligibility in real-time.</p>
+                </div>
+                <div id="workflow-container" class="w-full max-w-4xl p-12 glass rounded-[40px] relative overflow-hidden">
+                    <!-- SVG Diagram injected by JS or hardcoded -->
+                    <div id="workflow-viz" class="relative z-10"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Side Panel (Profile) -->
+        <aside id="profile-panel" class="absolute top-20 right-0 w-80 h-[calc(100%-5rem)] glass border-l border-slate-200 dark:border-slate-800 p-6 transform translate-x-full transition-transform duration-500 z-20">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-bold">Profile Details</h3>
+                <button id="close-profile" class="p-1 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="profile-form" class="space-y-4">
+                <div>
+                    <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Full Name</label>
+                    <input type="text" name="name" value="John Doe" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Age</label>
+                        <input type="number" name="age" value="24" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">State</label>
+                        <input type="text" name="state" value="Karnataka" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Qualification</label>
+                    <select name="qualification" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none">
+                        <option>Graduate</option>
+                        <option>Post Graduate</option>
+                        <option>12th Pass</option>
+                        <option>Diploma</option>
+                        <option>10th Pass</option>
+                        <option>Other</option>
+                    </select>
+                    <input type="hidden" name="education" value="Graduate">
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Occupation</label>
+                    <input type="text" name="occupation" value="Student" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none">
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Field Type</label>
+                    <select name="field_type" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none">
+                        <option>Technology</option>
+                        <option>Business</option>
+                        <option>Education</option>
+                        <option>Healthcare</option>
+                        <option>Agriculture</option>
+                        <option>Government Services</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Skills (Comma separated)</label>
+                    <textarea name="skills" rows="3" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none">React, JavaScript, CSS</textarea>
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Expected Salary</label>
+                    <input type="number" name="expected_salary" value="400000" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none">
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Annual Income</label>
+                    <input type="text" name="income" value="450000" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none">
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-2xl font-bold shadow-lg shadow-indigo-500/20 hover:bg-indigo-700 transition-all mt-4">
+                    Save Profile
+                </button>
+            </form>
+
+            <div class="mt-8 pt-8 border-t border-slate-200 dark:border-slate-800">
+                <h4 class="text-sm font-bold mb-4">Quick Actions</h4>
+                <div class="space-y-2">
+                    <button id="whatsapp-reminder-btn" type="button" class="w-full flex items-center justify-between p-3 rounded-xl bg-green-500/10 text-green-600 hover:bg-green-500/20 transition-all">
+                        <span class="text-sm font-medium">WhatsApp Updates</span>
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </button>
+                    <button id="email-digest-btn" type="button" class="w-full flex items-center justify-between p-3 rounded-xl bg-blue-500/10 text-blue-600 hover:bg-blue-500/20 transition-all">
+                        <span class="text-sm font-medium">Email Digest</span>
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Toggle Profile Button -->
+        <button id="toggle-profile" class="absolute bottom-6 right-6 sm:bottom-10 sm:right-10 bg-primary text-white px-4 py-3 rounded-full shadow-2xl border border-primary/20 z-30 hover:scale-105 transition-transform flex items-center gap-2">
+            <i data-lucide="user" class="w-6 h-6"></i>
+            <span class="hidden sm:inline font-bold">Edit Profile</span>
+        </button>
+
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed bottom-10 left-1/2 -translate-x-1/2 glass px-6 py-4 rounded-2xl shadow-2xl border border-primary/20 z-50 transform translate-y-32 transition-transform duration-500 flex items-center gap-3">
+        <i data-lucide="info" class="text-primary w-5 h-5"></i>
+        <span id="notification-text" class="font-medium">Profile updated successfully!</span>
+    </div>
+
+    <!-- Personalization Onboarding -->
+    <div id="onboarding-modal" class="fixed inset-0 hidden z-[80] bg-slate-950/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="min-h-full flex items-center justify-center">
+            <section class="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-6 md:p-8">
+                <div class="flex items-start justify-between gap-4 mb-6">
+                    <div>
+                        <p class="text-sm font-bold uppercase tracking-[0.22em] text-primary mb-2">Personalization</p>
+                        <h3 class="text-2xl font-extrabold">Build your citizen profile</h3>
+                        <p class="text-slate-500 mt-2">These details help CommunityAI rank government schemes for you.</p>
+                    </div>
+                    <button id="skip-onboarding" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Skip onboarding">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <form id="onboarding-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Name</label>
+                        <input name="name" required class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Age</label>
+                        <input name="age" type="number" min="1" required class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">State</label>
+                        <input name="state" required class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Qualification</label>
+                        <select name="qualification" required class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary">
+                            <option>Graduate</option>
+                            <option>Post Graduate</option>
+                            <option>12th Pass</option>
+                            <option>Diploma</option>
+                            <option>10th Pass</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Expected Salary</label>
+                        <input name="expected_salary" type="number" required placeholder="400000" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Field Type</label>
+                        <select name="field_type" required class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary">
+                            <option>Technology</option>
+                            <option>Business</option>
+                            <option>Education</option>
+                            <option>Healthcare</option>
+                            <option>Agriculture</option>
+                            <option>Government Services</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Skills / Interests</label>
+                        <textarea name="skills" rows="3" required class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary"></textarea>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Annual Family Income</label>
+                        <input name="income" type="number" placeholder="450000" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-500 mb-1 block">Occupation</label>
+                        <input name="occupation" placeholder="Student, worker, founder..." class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <button type="submit" class="md:col-span-2 bg-primary text-white rounded-2xl py-3 font-bold hover:bg-indigo-700 transition-all">
+                        Save and Rank My Schemes
+                    </button>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+    <script>
+        // Inline script for basic UI interactions that don't need modules
+        const themeToggleDash = document.getElementById('theme-toggle-dash');
+        
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        themeToggleDash.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        const profilePanel = document.getElementById('profile-panel');
+        const toggleProfileBtn = document.getElementById('toggle-profile');
+        const closeProfileBtn = document.getElementById('close-profile');
+        const headerProfileBtn = document.getElementById('header-profile-btn');
+        const sidebarProfileBtn = document.getElementById('sidebar-profile-btn');
+
+        function openProfilePanel() {
+            profilePanel.classList.remove('translate-x-full');
+        }
+
+        toggleProfileBtn.addEventListener('click', openProfilePanel);
+        headerProfileBtn.addEventListener('click', openProfilePanel);
+        sidebarProfileBtn.addEventListener('click', openProfilePanel);
+
+        closeProfileBtn.addEventListener('click', () => {
+            profilePanel.classList.add('translate-x-full');
+        });
+
+        // Initialize Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
